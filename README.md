@@ -10,7 +10,10 @@ An interactive course in quantitative finance: primers, six modules, electives a
 ## Use it
 
 Download `Quant-Finance-Course.html` and open it in a browser. It is one file and works without internet.
-`index.html` is the online version, ready for GitHub Pages.
+`index.html` is a smaller version that loads its libraries from the web.
+
+The installable app is published from the `gh-pages` branch. Open it in a browser, install it, and it works offline.
+Progress can sync between devices through a private GitHub Gist, or move with a code.
 
 ## Change it
 
@@ -20,7 +23,8 @@ Lessons are in `src/*.md`. Plain-word explanations, the dictionary and the conce
 npm install                       # KaTeX, marked and the Geist font
 pip install -r requirements.txt   # only to rerun the Python examples
 python3 run.py                    # reruns changed examples
-python3 build.py                  # writes both HTML files
+python3 build.py                  # writes both HTML files and dist/, the web app
+npm run deploy                    # builds and publishes dist/ to gh-pages
 ```
 
 A number in braces after a lesson heading, such as `{4}`, is its fixed id. Keep it, or readers lose their saved ticks.

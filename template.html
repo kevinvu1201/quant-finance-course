@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quant finance self-study course</title>
 <meta name="claude:search" content="A self-study course in quantitative finance that follows the published outline of the CQF: primers, six modules, electives and a final project. Each lesson has derivations, worked examples, Python code with real output and exercises with solutions. Opens with an interactive option-pricing simulator, a study plan with progress ticks and a topic map. Also a quant textbook, CQF study guide or syllabus.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
@@ -30,7 +30,7 @@ h1{font-size:clamp(32px,4.6vw,50px);margin:0 0 14px}h2{font-size:clamp(25px,3vw,
 .path{border-top:2px solid var(--ink);padding-top:28px}.path .lead{margin:8px 0 14px}
 #wl dl{margin:20px 0;columns:2 340px;column-gap:48px}#wl dl>div{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line)}#wl dt{font-weight:600}#wl dd{margin:2px 0 0}#wl dd span{color:var(--soft)}
 .wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-nav{background:#0c0d0e;color:#fff}
+nav{background:#0c0d0e;color:#fff;padding-top:env(safe-area-inset-top)}
 nav .scroll{display:flex;gap:4px}
 nav a{padding:12px;min-height:44px;text-decoration:none;font-size:15px;color:#c9cbce;white-space:nowrap}
 nav a[aria-current]{color:#fff;box-shadow:inset 0 -4px var(--hot)}
@@ -50,7 +50,10 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:
 .plan i{display:block;height:20px;background:#5b5f65;position:relative}.plan i s{position:absolute;inset:0 auto 0 0;background:#ff6a26}
 .then{grid-column:1/-1;margin:0 0 12px;font-size:15.5px}.then a{display:inline-block;padding:6px 0}.plan .then a{display:inline;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--hot)}
 .plan small{font-size:14px;color:#c9cbce;text-align:right}
-.sync{margin-top:28px;border-top:1px solid #3a3d41;padding-top:20px}.sync h3{margin:0 0 8px;font-size:20px}.sync p{margin:6px 0}.sync details{background:none;padding:0;margin:4px 0 0}.sync textarea{display:block;width:100%;font:13.5px "Geist Mono",ui-monospace,monospace;background:#1e2023;color:#eceded;border:1px solid #a6a9ae;border-radius:0;padding:10px;margin:6px 0 12px;overflow-wrap:anywhere}.btns{display:flex;flex-wrap:wrap;gap:10px}.btns button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 16px;background:none;color:#fff;border:1px solid #a6a9ae;cursor:pointer}
+.sync{margin-top:28px;border-top:1px solid #3a3d41;padding-top:20px}.sync h3{margin:0 0 8px;font-size:20px}.sync p{margin:6px 0}.sync details{background:none;padding:0;margin:4px 0 0}.sync input{display:block;width:100%;max-width:520px;min-height:44px;font:16px Geist,system-ui,sans-serif;background:#1e2023;color:#eceded;border:1px solid #a6a9ae;border-radius:0;padding:0 10px;margin:6px 0 12px}
+#update{position:fixed;z-index:30;inset:auto 0 0;background:#0c0d0e;color:#fff;border-top:2px solid var(--hot);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+#install{margin-bottom:26px}
+.sync textarea{display:block;width:100%;font:13.5px "Geist Mono",ui-monospace,monospace;background:#1e2023;color:#eceded;border:1px solid #a6a9ae;border-radius:0;padding:10px;margin:6px 0 12px;overflow-wrap:anywhere}.btns{display:flex;flex-wrap:wrap;gap:10px}.btns button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 16px;background:none;color:#fff;border:1px solid #a6a9ae;cursor:pointer}
 .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 40px;margin:22px 0 44px}.map h3{font-size:20px;margin:0 0 8px}.map a{display:block;padding:9px 0;line-height:1.35;font-size:15.5px;text-decoration:none;border-top:1px solid var(--line)}.map a:hover{text-decoration:underline;text-decoration-color:var(--hot)}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 40px}.how h3{margin:14px 0 6px;font-size:20px}.how p{margin:0}
 .mod{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:36px 60px}
@@ -94,8 +97,11 @@ details{background:var(--panel);margin:12px 0 18px;padding:0 18px;max-width:74ch
 <p>The pace is a suggestion. CQF teaches its six modules and electives in six months, with about five hours of lectures and ten hours of study a week. Orange shows how much of each part you have ticked off.</p>
 <p>If you are not following CQF, you can take Module 6 straight after Module 3. Read <a href="#m5-1">Principal component analysis</a> before the HJM lesson.</p>
 <div class="plan" id="plan"></div>
-<div class="sync"><h3>Your progress on other devices</h3><p id="sync" role="status"></p>
-<details><summary>Move progress with a code</summary><p>Use this for the offline file. Copy the code here, then paste it into the other copy. For each lesson, the most recent change wins.</p>
+<div class="sync"><div id="install" hidden><h3>Install the app</h3><p>It gets its own icon and works without internet. <span id="install-how"></span></p><div class="btns"><button type="button" id="install-go" hidden>Install</button></div></div><h3>Your progress on other devices</h3><p id="sync" role="status"></p>
+<details id="gist-box" hidden><summary>Sync with a private GitHub Gist</summary><p><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Quant%20finance%20course" target="_blank" rel="noopener">Create a GitHub token</a> with only the <b>gist</b> permission, then paste it here on each device. The app finds or creates its own Gist. The token is stored on this device, so do not do this on a shared computer.</p>
+<label for="gist-token">Token</label><input id="gist-token" type="password" autocomplete="off" spellcheck="false">
+<div class="btns"><button type="button" id="gist-go">Sync now</button><button type="button" id="gist-off" hidden>Turn off on this device</button></div><p id="gist-msg" role="status"></p></details>
+<details><summary>Move progress with a code</summary><p>This works without an account. Copy the code here, then paste it into the other copy. For each lesson, the most recent change wins.</p>
 <label for="code">Progress code</label><textarea id="code" rows="3" spellcheck="false" autocomplete="off"></textarea>
 <div class="btns"><button type="button" id="code-copy">Copy my code</button><button type="button" id="code-add">Add progress</button></div><p id="code-msg" role="status"></p></details></div>
 </div></div>
@@ -117,6 +123,7 @@ details{background:var(--panel);margin:12px 0 18px;padding:0 18px;max-width:74ch
 <article id="view" class="wrap mod" hidden></article>
 <div id="page" class="wrap" hidden></div>
 </main>
+<div id="update" class="btns" role="status" hidden><span>A new version of the course is ready.</span><button type="button" id="update-go">Update</button></div>
 <div id="pop" role="note" hidden></div>
 <!--LESSONS-->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

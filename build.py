@@ -7,7 +7,7 @@ for m in ['p','m1','m2','m3','m4','m5','m6','e','c']:
     parts.append(f'<script type="text/markdown" id="src-{m}">\n{t}</script>')
 for d in ['simple','links','words']: parts.append(f'<script type="text/plain" id="d-{d}">\n{open(f"src/{d}.txt").read()}</script>')
 assert '</script' not in ''.join(p[:-9] for p in parts)
-html=open('template.html').read().replace('//APP//',open('app.js').read()).replace('//SYNC//',open('sync.js').read()).replace('<!--LESSONS-->','\n'.join(parts))
+html=open('template.html').read().replace('//APP//',open('app.js').read()).replace('//SYNC//',open('sync.js').read()).replace('//GIST//',open('gist.js').read()).replace('<!--LESSONS-->','\n'.join(parts))
 open('index.html','w').write(html)
 L=sys.argv[1] if len(sys.argv)>1 else 'node_modules'
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode()
@@ -23,3 +23,10 @@ for f,p in (('katex.min.js','/katex/dist/katex.min.js'),('marked.min.js','/marke
 lic='\n\n'.join(open(f'licenses/{n}.txt').read() for n in('katex','marked','geist')).replace('--','- -')
 html=html.replace('<html lang="en">','<html lang="en">\n<!-- Includes open-source software:\n\n'+lic+'\n-->',1)
 open('Quant-Finance-Course.html','w').write(html); print(len(html)//1024,'KB offline')
+# dist/: the installable web app, published on the gh-pages branch by deploy.sh
+import shutil,hashlib
+shutil.rmtree('dist',ignore_errors=True); shutil.copytree('site','dist'); open('dist/.nojekyll','w').close()
+head='<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#0c0d0e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Quant Finance"><meta name="apple-mobile-web-app-status-bar-style" content="black">'
+assert '<title>' in html; html=html.replace('<title>',head+'\n<title>',1); open('dist/index.html','w').write(html)
+v=hashlib.sha256(html.encode()+b''.join(open(f'site/{f}','rb').read() for f in ('sw.js','manifest.webmanifest','icons/icon-512.png'))).hexdigest()[:12]
+s=open('site/sw.js').read(); open('dist/sw.js','w').write(s.replace('__VERSION__',v)); print('web app',v)

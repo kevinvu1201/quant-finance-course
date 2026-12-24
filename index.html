@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quant finance self-study course</title>
 <meta name="claude:search" content="A self-study course in quantitative finance that follows the published outline of the CQF: primers, six modules, electives and a final project. Each lesson has derivations, worked examples, Python code with real output and exercises with solutions. Opens with an interactive option-pricing simulator, a study plan with progress ticks and a topic map. Also a quant textbook, CQF study guide or syllabus.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
@@ -30,7 +30,7 @@ h1{font-size:clamp(32px,4.6vw,50px);margin:0 0 14px}h2{font-size:clamp(25px,3vw,
 .path{border-top:2px solid var(--ink);padding-top:28px}.path .lead{margin:8px 0 14px}
 #wl dl{margin:20px 0;columns:2 340px;column-gap:48px}#wl dl>div{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line)}#wl dt{font-weight:600}#wl dd{margin:2px 0 0}#wl dd span{color:var(--soft)}
 .wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-nav{background:#0c0d0e;color:#fff}
+nav{background:#0c0d0e;color:#fff;padding-top:env(safe-area-inset-top)}
 nav .scroll{display:flex;gap:4px}
 nav a{padding:12px;min-height:44px;text-decoration:none;font-size:15px;color:#c9cbce;white-space:nowrap}
 nav a[aria-current]{color:#fff;box-shadow:inset 0 -4px var(--hot)}
@@ -50,7 +50,10 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:
 .plan i{display:block;height:20px;background:#5b5f65;position:relative}.plan i s{position:absolute;inset:0 auto 0 0;background:#ff6a26}
 .then{grid-column:1/-1;margin:0 0 12px;font-size:15.5px}.then a{display:inline-block;padding:6px 0}.plan .then a{display:inline;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--hot)}
 .plan small{font-size:14px;color:#c9cbce;text-align:right}
-.sync{margin-top:28px;border-top:1px solid #3a3d41;padding-top:20px}.sync h3{margin:0 0 8px;font-size:20px}.sync p{margin:6px 0}.sync details{background:none;padding:0;margin:4px 0 0}.sync textarea{display:block;width:100%;font:13.5px "Geist Mono",ui-monospace,monospace;background:#1e2023;color:#eceded;border:1px solid #a6a9ae;border-radius:0;padding:10px;margin:6px 0 12px;overflow-wrap:anywhere}.btns{display:flex;flex-wrap:wrap;gap:10px}.btns button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 16px;background:none;color:#fff;border:1px solid #a6a9ae;cursor:pointer}
+.sync{margin-top:28px;border-top:1px solid #3a3d41;padding-top:20px}.sync h3{margin:0 0 8px;font-size:20px}.sync p{margin:6px 0}.sync details{background:none;padding:0;margin:4px 0 0}.sync input{display:block;width:100%;max-width:520px;min-height:44px;font:16px Geist,system-ui,sans-serif;background:#1e2023;color:#eceded;border:1px solid #a6a9ae;border-radius:0;padding:0 10px;margin:6px 0 12px}
+#update{position:fixed;z-index:30;inset:auto 0 0;background:#0c0d0e;color:#fff;border-top:2px solid var(--hot);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+#install{margin-bottom:26px}
+.sync textarea{display:block;width:100%;font:13.5px "Geist Mono",ui-monospace,monospace;background:#1e2023;color:#eceded;border:1px solid #a6a9ae;border-radius:0;padding:10px;margin:6px 0 12px;overflow-wrap:anywhere}.btns{display:flex;flex-wrap:wrap;gap:10px}.btns button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 16px;background:none;color:#fff;border:1px solid #a6a9ae;cursor:pointer}
 .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 40px;margin:22px 0 44px}.map h3{font-size:20px;margin:0 0 8px}.map a{display:block;padding:9px 0;line-height:1.35;font-size:15.5px;text-decoration:none;border-top:1px solid var(--line)}.map a:hover{text-decoration:underline;text-decoration-color:var(--hot)}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 40px}.how h3{margin:14px 0 6px;font-size:20px}.how p{margin:0}
 .mod{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:36px 60px}
@@ -94,8 +97,11 @@ details{background:var(--panel);margin:12px 0 18px;padding:0 18px;max-width:74ch
 <p>The pace is a suggestion. CQF teaches its six modules and electives in six months, with about five hours of lectures and ten hours of study a week. Orange shows how much of each part you have ticked off.</p>
 <p>If you are not following CQF, you can take Module 6 straight after Module 3. Read <a href="#m5-1">Principal component analysis</a> before the HJM lesson.</p>
 <div class="plan" id="plan"></div>
-<div class="sync"><h3>Your progress on other devices</h3><p id="sync" role="status"></p>
-<details><summary>Move progress with a code</summary><p>Use this for the offline file. Copy the code here, then paste it into the other copy. For each lesson, the most recent change wins.</p>
+<div class="sync"><div id="install" hidden><h3>Install the app</h3><p>It gets its own icon and works without internet. <span id="install-how"></span></p><div class="btns"><button type="button" id="install-go" hidden>Install</button></div></div><h3>Your progress on other devices</h3><p id="sync" role="status"></p>
+<details id="gist-box" hidden><summary>Sync with a private GitHub Gist</summary><p><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Quant%20finance%20course" target="_blank" rel="noopener">Create a GitHub token</a> with only the <b>gist</b> permission, then paste it here on each device. The app finds or creates its own Gist. The token is stored on this device, so do not do this on a shared computer.</p>
+<label for="gist-token">Token</label><input id="gist-token" type="password" autocomplete="off" spellcheck="false">
+<div class="btns"><button type="button" id="gist-go">Sync now</button><button type="button" id="gist-off" hidden>Turn off on this device</button></div><p id="gist-msg" role="status"></p></details>
+<details><summary>Move progress with a code</summary><p>This works without an account. Copy the code here, then paste it into the other copy. For each lesson, the most recent change wins.</p>
 <label for="code">Progress code</label><textarea id="code" rows="3" spellcheck="false" autocomplete="off"></textarea>
 <div class="btns"><button type="button" id="code-copy">Copy my code</button><button type="button" id="code-add">Add progress</button></div><p id="code-msg" role="status"></p></details></div>
 </div></div>
@@ -117,6 +123,7 @@ details{background:var(--panel);margin:12px 0 18px;padding:0 18px;max-width:74ch
 <article id="view" class="wrap mod" hidden></article>
 <div id="page" class="wrap" hidden></div>
 </main>
+<div id="update" class="btns" role="status" hidden><span>A new version of the course is ready.</span><button type="button" id="update-go">Update</button></div>
 <div id="pop" role="note" hidden></div>
 <script type="text/markdown" id="src-p">
 # Primers: maths, Python, finance
@@ -4218,18 +4225,20 @@ const log=load('qf-log',{});for(const k in done)log[k]??={on:1,at:1};
 let remote=null,ref=null,exists=false,busy=false,syncState='local',late;
 const okEntry=(k,e)=>TITLE[k]&&e&&Number.isFinite(e.at)&&e.at>0&&e.at<Date.now()+864e5;
 const newer=(a,b)=>!b||a.at>b.at||(a.at===b.at&&a.on&&!b.on);
-function setSync(s){syncState=s;const el=$('sync');if(el)el.textContent={
-  local:'This copy keeps its ticks on this device only. To move them, use a progress code below, or open the online version while signed in to Claude.',
+function setSync(s,why){syncState=s;const el=$('sync');if(el)el.textContent={
+  local:'This copy keeps its ticks on this device only. To share them with your other devices, set up GitHub sync or use a progress code below.',
   wait:'Connecting to your Claude account…',
   ok:'Synced. Your ticks appear on every device where you open this page signed in to the same Claude account.',
+  gist:`Synced with your private Gist at ${new Date(gist.last).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}.`,
+  gerr:why,
   save:'Saving…',
-  late:'Cannot reach your account right now. Ticks are safe on this device and will sync when the connection returns.',
+  late:'Not connected right now. Ticks are safe on this device and will sync when the connection returns.',
   full:'Your account refused the last save. Ticks are safe on this device. Reload the page to try again.'}[s]}
 function repaint(ks){save('qf-done',done);save('qf-log',log);if(!ks.length)return;
   for(const k of ks){const b=$('done-'+k);if(b)b.checked=!!done[k];$('view').querySelector(`.toc a[href="#${k}"]`)?.classList.toggle('ok',!!done[k])}
   if(!$('start').hidden){plan();map()}if(!$('page').hidden)ring()}
 function merge(ticks){const ch=[];for(const[k,e]of Object.entries(ticks||{}))if(okEntry(k,e)&&newer(e,log[k])){log[k]={on:e.on?1:0,at:e.at};if(!!done[k]!==!!e.on)ch.push(k);if(e.on)done[k]=1;else delete done[k]}repaint(ch);return ch.length}
-function tick(k,on){log[k]={on:on?1:0,at:Math.max(Date.now(),(log[k]?.at||0)+1)};if(on)done[k]=1;else delete done[k];save('qf-done',done);save('qf-log',log);flush()}
+function tick(k,on){log[k]={on:on?1:0,at:Math.max(Date.now(),(log[k]?.at||0)+1)};if(on)done[k]=1;else delete done[k];save('qf-done',done);save('qf-log',log);flush();gistSoon()}
 async function flush(){
   if(!ref||!remote||busy)return;
   const diff=Object.fromEntries(Object.entries(log).filter(([k,e])=>okEntry(k,e)&&newer(e,remote[k])).map(([k,e])=>[k,{...e}]));
@@ -4241,8 +4250,75 @@ async function flush(){
   if(['invalid_argument','quota_exceeded','revoked','not_granted'].includes(fail.code))return setSync('full');
   setSync('late');setTimeout(flush,2e4+Math.random()*1e4);
 }
+addEventListener('online',flush);
+$('code-copy').onclick=async()=>{const c='QF1.'+btoa(JSON.stringify(Object.fromEntries(Object.entries(log).map(([k,e])=>[k,[e.on,e.at]]))));
+  $('code').value=c;try{await navigator.clipboard.writeText(c);$('code-msg').textContent='Copied. Paste it into the other copy of the course and choose Add progress.'}catch{$('code').select();$('code-msg').textContent='Your code is in the box. Copy it, then paste it into the other copy.'}};
+$('code-add').onclick=()=>{let o;try{const m=$('code').value.trim().match(/^QF1\.([A-Za-z0-9+/=]+)$/);o=Object.fromEntries(Object.entries(JSON.parse(atob(m[1]))).map(([k,[on,at]])=>[k,{on,at}]))}catch{return $('code-msg').textContent='That is not a complete progress code. It starts with QF1. Copy it again and paste all of it.'}
+  const n=merge(o);$('code-msg').textContent=n?`Done. ${n} lesson${n>1?'s':''} updated.`:'Nothing to change. This copy is already up to date.';flush();gistSoon()};
+
+/* ---------- the same progress through a private GitHub Gist (web app and offline file) ----------
+   Pull, merge by newest change per lesson, push only if the Gist lacks something. The token stays on this device. */
+const GFILE='quant-finance-progress.json',GFORMAT='quant-finance-progress';
+let gist=load('qf-gist',{token:'',id:'',last:0}),gRun=null,gTimer=null;
+const saveGist=o=>{gist={...gist,...o};save('qf-gist',gist)};
+async function gh(path,init={}){
+  const r=await fetch('https://api.github.com'+path,{cache:'no-store',...init,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+gist.token,...(init.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok)throw Object.assign(new Error(r.status===401?'GitHub did not accept the token. Check that it is complete and has not expired.':r.status===403||r.status===404?'GitHub refused. Check that the token has the gist permission.':`GitHub answered with error ${r.status}. Try again later.`),{status:r.status});
+  return r.json();
+}
+async function findGist(){for(let p=1;p<=10;p++){const l=await gh('/gists?per_page=100&page='+p),g=l.find(g=>g.files?.[GFILE]);if(g)return g.id;if(l.length<100)break}return''}
+async function gistSync(){
+  let id=gist.id,theirs={},got=0;
+  if(!id)id=await findGist();
+  if(id){
+    let g;try{g=await gh('/gists/'+id)}catch(e){if(e.status!==404||!gist.id)throw e;id=await findGist();g=id&&await gh('/gists/'+id)}
+    const f=g&&g.files?.[GFILE];
+    if(f){let d;try{d=JSON.parse(f.content)}catch{}if(d?.format!==GFORMAT||typeof d.ticks!=='object')throw new Error('The Gist does not hold progress from this course, so nothing was changed.');theirs=d.ticks||{};got=merge(theirs)}
+  }
+  const lacks=Object.entries(log).some(([k,e])=>okEntry(k,e)&&newer(e,theirs[k]));
+  if(lacks||!id){const files={[GFILE]:{content:JSON.stringify({format:GFORMAT,version:1,ticks:{...theirs,...log}})}};
+    id=(id?await gh('/gists/'+id,{method:'PATCH',body:JSON.stringify({files})}):await gh('/gists',{method:'POST',body:JSON.stringify({description:'Quant finance course: progress',public:false,files})})).id}
+  saveGist({id,last:Date.now()});flush();return got;
+}
+function gistNow(){
+  if(syncState==='claude'||!gist.token)return Promise.resolve();
+  clearTimeout(gTimer);gTimer=null;
+  if(!navigator.onLine){setSync('late');return Promise.resolve()}
+  return gRun??=(setSync('save'),gistSync().then(n=>{setSync('gist');return n},e=>{setSync('gerr',e instanceof TypeError?'GitHub cannot be reached right now. Ticks are safe on this device.':e.message);throw e}).finally(()=>gRun=null));
+}
+const quiet=()=>gistNow().catch(()=>{});
+const gistSoon=()=>{if(gist.token){clearTimeout(gTimer);gTimer=setTimeout(quiet,1e4)}};
+function gistStart(){ /* called when this copy is not running inside Claude */
+  $('gist-box').hidden=false;$('gist-token').value=gist.token;$('gist-off').hidden=!gist.token;
+  $('gist-go').onclick=async()=>{const t=$('gist-token').value.trim();if(!t)return $('gist-msg').textContent='Paste your token first.';
+    if(t!==gist.token)saveGist({token:t,id:''});$('gist-go').disabled=true;$('gist-msg').textContent='Syncing…';
+    try{const n=await gistNow();$('gist-msg').textContent=navigator.onLine?`Synced. ${n||0} lesson${n===1?'':'s'} updated from your other devices.`:'You are offline. It will sync when you are back online.';$('gist-off').hidden=false}catch(e){$('gist-msg').textContent=e instanceof TypeError?'GitHub cannot be reached right now. Your ticks are safe on this device.':e.message}
+    $('gist-go').disabled=false};
+  $('gist-off').onclick=()=>{saveGist({token:'',id:'',last:0});$('gist-token').value='';$('gist-off').hidden=true;$('gist-msg').textContent='Sync is off on this device. Your ticks and your Gist are kept.';setSync('local')};
+  addEventListener('online',quiet);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(gTimer)quiet()}else if(Date.now()-gist.last>6e4)quiet()});
+  quiet();
+}
+
+/* ---------- installable web app: only when served as a site, with a manifest ---------- */
+if(document.querySelector('link[rel=manifest]')&&'serviceWorker'in navigator){
+  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ask=null,asked=false;
+  const ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  $('install').hidden=!!app;
+  $('install-how').textContent=ios?'In Safari, tap Share, then Add to Home Screen.':'Use the button if you see it. Otherwise open your browser’s menu and choose Install.';
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install-go').hidden=false});
+  $('install-go').onclick=async()=>{await ask?.prompt();ask=null;$('install-go').hidden=true};
+  addEventListener('appinstalled',()=>$('install').hidden=true);
+  navigator.storage?.persist?.().catch(()=>{});
+  const offer=w=>{$('update').hidden=false;$('update-go').onclick=()=>{asked=true;w.postMessage('SKIP_WAITING')}};
+  navigator.serviceWorker.register('sw.js').then(r=>{if(r.waiting&&navigator.serviceWorker.controller)offer(r.waiting);
+    r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(asked)location.reload()});
+}
+
 (async()=>{
-  if(!window.claude?.use)return setSync('local');
+  if(!window.claude?.use){setSync('local');return gistStart()}
   setSync('wait');late=setTimeout(()=>setSync('late'),1e4);
   let db,id;try{const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);db=d;id=await u?.id()}catch{}
   if(!db||!id){clearTimeout(late);return setSync('local')}
@@ -4253,11 +4329,6 @@ async function flush(){
     clearTimeout(late);exists=s.exists;remote={...t};flush();
   },()=>{clearTimeout(late);ref=null;setSync('full')});
 })();
-addEventListener('online',flush);
-$('code-copy').onclick=async()=>{const c='QF1.'+btoa(JSON.stringify(Object.fromEntries(Object.entries(log).map(([k,e])=>[k,[e.on,e.at]]))));
-  $('code').value=c;try{await navigator.clipboard.writeText(c);$('code-msg').textContent='Copied. Paste it into the other copy of the course and choose Add progress.'}catch{$('code').select();$('code-msg').textContent='Your code is in the box. Copy it, then paste it into the other copy.'}};
-$('code-add').onclick=()=>{let o;try{const m=$('code').value.trim().match(/^QF1\.([A-Za-z0-9+/=]+)$/);o=Object.fromEntries(Object.entries(JSON.parse(atob(m[1]))).map(([k,[on,at]])=>[k,{on,at}]))}catch{return $('code-msg').textContent='That is not a complete progress code. It starts with QF1. Copy it again and paste all of it.'}
-  const n=merge(o);$('code-msg').textContent=n?`Done. ${n} lesson${n>1?'s':''} updated.`:'Nothing to change. This copy is already up to date.';flush()};
 
 }</script>
 </body></html>
