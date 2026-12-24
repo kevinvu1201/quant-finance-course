@@ -1,0 +1,108 @@
+Volatility||How much a price jumps around, usually given per year.|The annualised standard deviation of log returns.|m1-1
+Drift||The steady direction underneath the random moves.|The dt coefficient of an SDE: the expected change per unit of time.|m1-4
+Return|returns|The gain or loss in percent.|Simple: P1/P0 − 1. Log: ln(P1/P0). They nearly agree for small moves.|m1-1
+Derivative|derivatives|In finance: a contract whose value depends on something else. In maths: a rate of change.|An option, future or swap written on an underlying. Or the limit of Δf/Δx.|p-6
+Option|options|The right, not the duty, to buy or sell at a fixed price.|A call pays max(S−K, 0). A put pays max(K−S, 0).|p-6
+Strike|strikes|The fixed price written in an option.|K in the payoff max(S−K, 0).|p-6
+Underlying||The thing a contract is based on, such as a share.|The asset or rate whose value sets the payoff of a derivative.|p-6
+Payoff|payoffs|What a contract pays at the end.|The final condition in a pricing equation.|p-6
+Futures|future contract|An agreement to buy later at a price fixed today, settled daily through an exchange.|A standardised forward with daily variation margin.|p-6
+Arbitrage|no-arbitrage|Profit with no risk and no money of your own.|A zero-cost portfolio that never loses and sometimes gains. Pricing theory assumes there is none.|m1-6
+Hedge|hedging|A position that cancels the risk of another.|A replicating position that offsets sensitivity to a risk factor.|m3-1
+Leverage|leveraged|Using borrowed money to hold more than you own.|Assets divided by equity. At 25 times, a 4% fall wipes you out.|m2-6
+Margin|initial margin|A deposit that proves you can cover losses.|Initial margin covers possible future loss. Variation margin settles what has already happened.|m2-6
+Margin calls|margin call|A demand for more cash because your position lost money.|Triggered when collateral falls below the required level.|m2-6
+Collateral||Something valuable handed over as security.|Assets posted to reduce counterparty exposure, often with a haircut.|m2-6
+Liquidity|market liquidity|How easily you can sell without moving the price. Or how easily you can find cash.|Market liquidity is trading without impact. Funding liquidity is raising cash when due.|m2-10
+Short||To sell something you do not own, hoping to buy it back cheaper.|A negative position: it gains when the price falls.|m3-1
+Portfolio|portfolios|Everything you hold, taken together.|A vector of weights w across assets.|m2-1
+Diversification|diversify|Spreading money so that one failure does not ruin you.|Variance falls because imperfectly correlated risks partly cancel.|m2-1
+Correlation|correlations|How closely two things move together, from −1 to 1.|Covariance divided by the product of standard deviations. Measures linear association only.|p-3
+Covariance|covariance matrix|Like correlation, but including the size of the moves.|E[(X−μx)(Y−μy)]. The matrix Σ holds it for every pair.|p-4
+Variance||The average squared distance from the mean.|E[(X−μ)²]. Its square root is the standard deviation.|p-3
+Standard deviation|standard deviations|A typical distance from the average.|The square root of the variance.|p-3
+Standard error||How far your estimate typically is from the truth.|s/√N for an average of N independent samples.|p-3
+Normal distribution|lognormal|The bell curve. Lognormal means the logarithm follows it, so values stay positive.|Density proportional to exp(−z²/2).|p-3
+Fat tails|fat tail|Extreme days happen more often than the bell curve says.|Kurtosis above 3, or tails that decay as a power law.|m2-8
+Quantile|percentile|The value that a given share of results falls below.|q such that P(X ≤ q) = α.|p-3
+Eigenvalue|eigenvalues|The strength of one main direction of movement.|λ in Av = λv. For a covariance matrix: variance along v.|p-4
+Eigenvectors|eigenvector|A main direction of movement.|v in Av = λv: a direction the matrix only stretches.|p-4
+Brownian motion||A perfectly jittery random path.|Continuous, independent normal increments with variance equal to elapsed time.|m1-2
+Geometric Brownian motion||Brownian motion in percent terms, so the price stays above zero.|dS = μS dt + σS dW.|m1-4
+Quadratic variation||The total of all squared tiny moves along a path.|Limit of Σ(ΔW)², equal to t for Brownian motion.|m1-2
+Itô|Itô's lemma|The chain rule for jittery paths.|dV = (Vₜ + ½σ²S²V_SS)dt + V_S dS.|m1-3
+Martingale|martingales|A fair game: tomorrow's expected value is today's value.|E[Xₜ given information at s] = Xₛ.|m1-7
+Risk-neutral|risk-neutral probability|Pretend probabilities under which every asset earns the bank rate. They give correct prices, not forecasts.|The measure Q under which discounted asset prices are martingales.|m1-7
+Girsanov||The rule for switching between real and pricing probabilities.|Changes the drift of a Brownian motion and leaves its volatility alone.|m3-10
+Numeraire|unit of account|The thing you measure value in.|Any traded asset with positive price. Each has its own martingale measure.|m6-12
+Stationary|non-stationary|Its behaviour does not change over time.|Mean, variance and autocorrelation are constant through time.|m2-8
+Mean reversion|mean-reverting|A tendency to be pulled back to a normal level.|dx = κ(θ − x)dt + σ dW, with half-life ln2/κ.|m6-3
+Cointegrated|cointegration|Two prices that wander, but never far from each other.|A linear combination of non-stationary series that is stationary.|e-2
+Delta||How much an option moves when the share moves by 1.|∂V/∂S, which is also the hedge ratio.|m3-3
+Gamma||How quickly delta changes.|∂²V/∂S². Largest at the money and close to expiry.|m3-3
+Theta||What an option loses as each day passes.|∂V/∂t.|m3-3
+Vega||How much an option gains if volatility rises.|∂V/∂σ.|m3-3
+Greeks||The sensitivities of an option's price.|Partial derivatives of V: delta, gamma, theta, vega, rho.|m3-3
+Implied volatility||The volatility the market must be assuming, given the price.|The σ at which Black-Scholes returns the market price.|m3-4
+Skew|smile|Implied volatility differs between strikes.|A sign that the risk-neutral distribution is not lognormal.|m3-4
+VIX||A gauge of how much movement option buyers expect in the S&P 500.|30-day implied variance from S&P 500 option prices, quoted as a volatility.|m3-4
+At the money|at-the-money|The strike equals today's price.|S = K, or F = K for forwards.|m3-2
+Digital|binary option|An option that pays a fixed amount or nothing.|Pays 1 if S > K. Worth e^(−rT)N(d₂).|m3-2
+Barrier|barriers|A price level that switches an option on or off.|Knock-in or knock-out condition on the path.|m3-7
+Variance reduction|control variate|Tricks that make a simulation more accurate without more paths.|Antithetic, control variate, stratified and importance sampling.|m3-6
+Low-discrepancy|quasi-random|Points placed evenly on purpose.|Sequences such as Sobol, with discrepancy of order (ln N)^d / N.|m3-14
+Brownian bridge||Draw the end of a path first, then fill in the middle.|Sampling W at a midpoint conditional on both ends.|m3-14
+Efficient frontier||The best possible mixes: the most return for each level of risk.|Minimum-variance portfolios for each target return.|m2-1
+Beta||How strongly something moves with the whole market.|Cov(r, rₘ)/Var(rₘ).|m2-2
+Alpha||Return that market risk does not explain.|The intercept of a factor regression.|m2-2
+Sharpe|Sharpe ratio|Reward per unit of risk.|(mean return − risk-free rate) / volatility.|m2-1
+VaR|Value at Risk|A loss you should exceed only on, say, 1 day in 100.|The α-quantile of the loss distribution.|m2-4
+Expected Shortfall||The average loss on the really bad days.|E[loss given loss > VaR]. Sub-additive, unlike VaR.|m2-4
+Backtest|backtesting|Testing a rule on past data.|Compare forecasts with outcomes the model did not see.|m2-4
+GARCH||A model in which volatility remembers recent shocks.|σ²ₜ₊₁ = ω + αr²ₜ + βσ²ₜ.|m2-5
+Prior||What you believed before seeing the data.|p(θ) in Bayes' rule.|m2-11
+Posterior||What you believe after seeing the data.|p(θ given data), proportional to prior × likelihood.|m2-11
+Shrinkage||Pulling a noisy estimate towards something sensible.|A weighted average of a sample estimate and a target.|m2-11
+Likelihood|maximum likelihood|How well a setting explains the data.|p(data given θ), seen as a function of θ.|m4-2
+Capital||The bank's own money, which takes losses first.|Equity and similar instruments set against risk-weighted assets.|m2-9
+Risk-weighted assets||A bank's assets, counted more if they are riskier.|Σ exposure × risk weight.|m2-9
+Output floor||A limit on how far a bank's own model can cut its required capital.|At least 72.5% of the standardised figure in the Basel text.|m2-9
+FRTB||The newer Basel rules for risk in trading.|Fundamental Review of the Trading Book: 97.5% ES, a new trading book boundary, desk-level tests.|m2-9
+Duration gap||How mismatched a bank's assets and debts are to rate changes.|D_A − (L/A)·D_L.|m2-10
+Overfitting|overfit|Learning the noise instead of the pattern.|Low training error with high error on new data.|m4-1
+Regularisation|regularization|A penalty that keeps a model modest.|Add λ·‖w‖ to the loss: L2 is ridge, L1 is lasso.|m4-3
+Loss function||A score for how wrong a model is.|The quantity minimised in training, such as squared error.|m4-2
+Gradient|gradient descent|The direction of steepest climb. Go the other way to improve.|The vector of partial derivatives. Update w ← w − η∇L.|m4-2
+Cross-validation||Testing a model on several different held-out pieces of data.|Average the error over k folds. For time series, always train on the past.|m4-1
+Look-ahead bias|look-ahead|Using information you would not have had at the time.|Features or fits that depend on future data.|e-2
+Backpropagation||How a neural network learns which weights to blame.|Reverse-mode chain rule through the layers.|m5-3
+Embedding|embeddings|A list of numbers that stands for a word or item.|A learned vector whose geometry reflects meaning.|m5-5
+Mixing||How quickly a random chain explores all values.|Fast decay of autocorrelation in an MCMC chain.|m4-10
+Burn-in||The early part of a simulation that you throw away.|Samples taken before the chain forgets its start.|m4-10
+Yield|yields|The interest rate a bond earns at its current price.|The single rate that discounts all cash flows to the price.|m6-1
+Yield curve||Interest rates for every length of loan.|Zero rates or forwards as a function of maturity.|m6-2
+Coupon|coupons|The regular interest payment on a bond.|c × face value ÷ payments per year.|m6-10
+Duration|modified duration|How much a bond's price reacts to interest rates.|−(1/P)·dP/dy. A value of 5 means about −5% for +1%.|m6-1
+Convexity||The bend in the price-yield line. It helps the holder.|(1/P)·d²P/dy².|m6-1
+Basis points|bp|Hundredths of one percent.|1bp = 0.01% = 0.0001.|p-6
+Swap|swaps|An agreement to exchange two kinds of payments.|Usually fixed for floating interest on a notional amount.|m6-2
+Total return swap|total return swaps|Get the gains and losses of an asset without owning it.|Exchange its total return for a financing rate.|p-6
+SOFR||The dollar overnight interest rate that replaced LIBOR.|Secured Overnight Financing Rate, based on Treasury repo trades.|m6-2
+LIBOR||An old bank-to-bank interest rate, ended in 2023–24.|London Interbank Offered Rate, set by a panel of banks.|m6-4
+Repo||A short loan secured on bonds.|Sell a bond and agree to buy it back at a higher price.|p-9
+Gilts|gilt|UK government bonds.|Sterling debt issued by HM Treasury.|m6-10
+Held-to-maturity||Bonds a bank promises to keep, so losses stay out of its headline results.|Carried at amortised cost, not market value.|m2-10
+Calibration|calibrate|Tuning a model to match market prices.|Minimise the distance between model and market quotes.|m6-11
+Default intensity|hazard rate|The chance per year of failing, given survival so far.|λ in P(survive to T) = exp(−∫λ dt).|m6-6
+Credit default swap|credit default swaps, CDS|Insurance against a borrower failing.|Pays (1−R) on default in return for a regular spread.|m6-6
+CDO|CDOs|A pool of loans cut into slices, from safest to riskiest.|Tranches take losses in order between attachment points.|m6-7
+Tranche|tranches|One slice of a pool, with its own place in the queue for losses.|Absorbs portfolio losses between two attachment points.|m6-7
+Copula|copulas|The part of a joint distribution that says how things move together.|C(u₁,…,uₙ) joining the marginals (Sklar's theorem).|m6-7
+Marginals||The behaviour of each item on its own.|The single-variable distributions Fᵢ(xᵢ).|m6-7
+Tail dependence||How likely two things are to have a disaster together.|Limit of P(U₂ ≤ q given U₁ ≤ q) as q goes to 0.|m6-13
+Counterparty|counterparties|The other side of your deal.|Its default while you are owed money is counterparty risk.|m6-8
+CVA||A discount for the chance that the other side fails.|(1−R)·Σ discounted expected exposure × default probability.|m6-8
+Wrong-way risk||The other side is most likely to fail just when it owes you most.|Positive dependence between exposure and default.|m6-8
+Exposure||How much you could lose if the other side fails.|max(V, 0), net of collateral.|m6-8
+Adverse selection|winner's curse|People trade with you mostly when it is bad for you.|Trades conditional on acceptance have worse expected value.|e-2
+Slippage|market impact|Your own trading pushes the price against you.|Roughly proportional to the square root of order size.|e-2

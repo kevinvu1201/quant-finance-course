@@ -1,0 +1,110 @@
+p-1|p-2|rates of change become equations
+p-1|m1-3|the Taylor series keeps one extra term
+p-2|m1-4|add random shocks to the equation
+p-3|m1-1|returns are treated as random draws
+p-3|m2-11|probability updated by evidence
+p-3|m3-6|averages of samples settle down
+p-4|m2-1|the covariance matrix holds the risk
+p-4|m5-1|eigenvectors give the main directions
+p-8|p-5|basic syntax, then fast tools
+p-5|m3-6|simulate thousands of paths at once
+p-6|m6-1|discounting prices a bond
+p-6|m1-6|calls and puts are what we price
+p-9|p-6|markets where these assets trade
+p-9|m6-2|the central bank anchors the curve
+m1-1|m1-2|many small random steps
+m1-1|m2-8|where the simple picture fails
+m1-2|m1-3|its squared moves do not vanish
+m1-2|m1-9|a crowd of paths obeys a smooth equation
+m1-3|m1-4|solves the equation for prices
+m1-3|m3-1|gives the change in option value
+m1-4|m3-6|step the equation forward by computer
+m1-4|m6-3|add a pull back to the mean
+m1-9|m1-5|equations for where the path can be
+m1-5|m3-1|the backward equation, with discounting
+m1-6|m3-1|shrink the time step to zero
+m1-6|m1-7|its up and down odds make a fair game
+m1-6|m3-9|the same instruments combined
+m1-7|m3-10|a fair game gives a price
+m1-7|m6-12|change the unit of account
+m2-1|m2-2|if everyone optimises, the market is the best mix
+m2-1|m2-3|what goes wrong with real estimates
+m2-1|e-6|split risk instead of money
+m2-3|m2-11|Black-Litterman is a Bayesian blend
+m2-11|m4-10|when no formula exists, simulate
+m2-11|m4-3|ridge is a prior centred on zero
+m2-2|m5-1|find factors from data instead
+m2-4|m2-12|look beyond the usual percentile
+m2-4|m2-9|sets the capital a bank must hold
+m2-4|m2-6|a loss estimate sets the deposit
+m2-8|m2-5|a model for clustering
+m2-8|m2-12|a model for fat tails
+m2-8|m3-4|crash fear shows up in option prices
+m2-5|m2-4|feeds tomorrow's risk figure
+m2-5|m3-12|forecast volatility and compare with the market
+m2-6|m2-10|margin calls need cash now
+m2-6|m6-8|collateral shrinks counterparty risk
+m2-10|m2-9|liquidity rules join capital rules
+m2-12|m5-1|separate signal from noise in correlations
+m2-12|m6-13|tails of one asset, then of two together
+m3-1|m3-2|solve it for a call
+m3-1|m3-5|solve it on a grid
+m3-1|m3-3|the hedge ratio is a Greek
+m3-1|m6-3|the same argument, with a rate you cannot trade
+m3-2|m3-4|run the formula backwards
+m3-2|m6-5|a share is a call on the company
+m3-2|m3-11|treat foreign interest as a dividend
+m3-10|m3-2|a second route to the formula
+m3-3|m3-12|profit is gamma against theta
+m3-3|m3-9|describe a strategy by its Greeks
+m3-4|m3-13|one volatility cannot fit all strikes
+m3-4|m3-12|market volatility against your forecast
+m3-5|m3-7|handles barriers and early exercise
+m3-6|m3-7|handles path-dependent payoffs
+m3-6|m3-14|replace random points by even ones
+m3-6|m3-15|from prices to hedges
+m3-3|m3-15|the same numbers, by simulation
+m3-14|m6-4|many dimensions make even points valuable
+m3-15|m5-3|adjoint Greeks are backpropagation
+m3-13|e-3|let volatility be random and rough
+m3-6|m6-7|simulate joint defaults
+m3-6|m6-8|simulate future exposure
+m4-8|m4-1|from maps in general to learned ones
+m4-8|m3-1|a model with clear, false assumptions
+m4-1|m4-3|the simplest learner
+m4-1|m4-5|different ways to draw a border
+m4-1|m5-10|test honestly on new data
+m4-2|m4-3|minimise squared error
+m4-2|m5-3|follow the slope through many layers
+m4-3|m4-4|squash the line into a probability
+m4-3|e-2|the hedge ratio of a pair
+m4-4|m4-9|from two classes to many
+m4-4|m6-6|estimate default chances from data
+m4-5|m5-2|similarity, without labels
+m4-1|m4-6|control overfitting by averaging
+m4-6|m5-10|a strong, practical forecaster
+m4-10|m2-5|estimate hidden volatility
+m5-1|m5-8|from straight directions to curved ones
+m5-1|m6-4|three factors drive the curve
+m5-2|m5-8|see the groups on a map
+m5-3|m5-9|choose the shape of the network
+m5-9|m5-4|networks for ordered data
+m5-4|m5-5|attention reads text
+m5-5|e-4|scaled up, it writes too
+m5-6|e-2|learn how to trade a large order
+m5-10|e-2|from forecast to strategy
+m5-11|m3-6|could speed up averages
+m6-1|m2-10|duration measures the mismatch
+m6-10|m6-1|from product to price
+m6-1|m6-2|one yield becomes a whole curve
+m6-2|m6-4|let the whole curve move
+m6-2|m6-11|the market data to match
+m6-3|m6-11|turn the knobs to fit prices
+m6-3|m6-6|default intensity behaves like a rate
+m6-12|m6-4|one unit of account per payment date
+m6-5|m6-7|asset values that move together
+m6-6|m6-7|join single names into a pool
+m6-7|m6-13|which glue, and how to fit it
+m6-13|m2-4|joint extremes drive portfolio risk
+m6-6|m6-8|price your counterparty's default
+e-6|m2-3|a portfolio with no return forecasts

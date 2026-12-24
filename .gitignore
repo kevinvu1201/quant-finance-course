@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+offline.html
+# source books and brochures are copyrighted: never commit them
+*.pdf
+*.epub

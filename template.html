@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quant finance self-study course</title>
+<meta name="claude:search" content="A self-study course in quantitative finance that follows the published outline of the CQF: primers, six modules, electives and a final project. Each lesson has derivations, worked examples, Python code with real output and exercises with solutions. Opens with an interactive option-pricing simulator, a study plan with progress ticks and a topic map. Also a quant textbook, CQF study guide or syllabus.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#0c0d0e,#eceded);--soft:light-dark(#55585c,#a6a9ae);--line:light-dark(#bfc2c6,#3a3d41);--panel:light-dark(#fff,#1e2023);--hot:light-dark(#ff4f00,#ff6a26);--hott:light-dark(#b83800,#ff8a52);--s1:light-dark(#d94400,#e76624);--s2:light-dark(#2a78d6,#338ced)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--hot);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,h3{font-weight:500;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);margin:0 0 14px}h2{font-size:clamp(25px,3vw,32px);margin:0}
+.simple{background:var(--panel);padding:16px 20px;margin:16px 0;max-width:74ch}.simple h3{font-size:16px;font-weight:600;margin:0 0 4px;letter-spacing:0}.simple p{margin:0 0 12px}.simple p:last-child{margin:0}
+[data-level=plain] .has .full{display:none}[data-level=full] .simple{display:none}
+.seg{display:inline-flex;margin-top:18px;border:1px solid var(--ink)}.seg button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 14px;border:0;background:none;color:inherit;cursor:pointer}.seg button+button{border-left:1px solid var(--ink)}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.w{border-bottom:2px dotted var(--hott);cursor:pointer}.w[aria-expanded=true]{background:var(--hot);color:#0c0d0e}
+#pop{position:absolute;z-index:20;width:min(340px,calc(100vw - 24px));background:#0c0d0e;color:#eceded;padding:14px 16px;border:1px solid #5b5f65;font-size:15.5px;line-height:1.45}#pop b{font-size:17px;font-weight:600}#pop p{margin:6px 0}#pop .tech{color:#c9cbce;font-size:14.5px}#pop a{display:inline-block;padding:8px 0}
+.conn{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 28px;border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:15px}.conn h3{font-size:15px;font-weight:600;letter-spacing:0;margin:0 0 4px}.conn ul{list-style:none;padding:0;margin:0 0 10px}.conn li{margin:0;padding:5px 0}.conn a,.chain a{font-weight:500}.conn li span{display:block;color:var(--soft);line-height:1.35}.tomap{font-size:15px;margin:4px 0}.tomap a{display:inline-block;padding:8px 0}
+.les .chain,.chain{list-style:none;padding:0;margin:18px 0;max-width:70ch}.chain li{margin:0;padding:12px 16px;background:var(--panel);position:relative}.chain li+li{margin-top:26px}.chain li+li::before{content:"↓";position:absolute;top:-26px;left:16px;height:26px;line-height:26px;color:var(--hott);font-weight:600}.chain span:not(.w){display:block}
+.viz{margin:18px 0;padding:16px 20px;background:var(--panel)}.viz h3{margin:0;font-size:19px}.viz p{margin:6px 0 10px}.viz svg{margin:10px 0 0;touch-action:pan-y}.viz svg text{font-size:13px;fill:var(--ink)}.viz .grid{stroke:var(--line)}.viz .vl,.cross path{stroke:var(--ink);fill:none;stroke-dasharray:3 3}.cross rect{fill:var(--bg);stroke:var(--line)}.viz .pt{fill:var(--ink)}.viz .frame{fill:none;stroke:var(--line)}.viz figcaption{margin-top:10px;font-weight:500;max-width:70ch}.viz details{padding:0;margin:4px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px}.key span::before{content:"";display:inline-block;width:22px;border-top:3px solid var(--s1);vertical-align:middle;margin-right:7px}.key .k1::before{border-top:3px dashed var(--s2)}.key .kd::before{width:8px;height:8px;border:0;border-radius:50%;background:var(--ink)}
+.pans{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:760px}.pan b{font-weight:500;font-size:15px}
+#page{padding-block:36px 60px}#page>header .lead{margin:0 0 16px}.pick{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:500;max-width:100%}.pick select,.pick input{font:16px Geist,system-ui,sans-serif;min-height:44px;padding:0 10px;max-width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--soft);border-radius:0}.picks{display:flex;flex-wrap:wrap;gap:12px 28px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 48px;margin:16px 0 40px;align-items:start}#ring{margin:0}#ring .e{fill:none;stroke:var(--line)}#ring .on{stroke:var(--hot);stroke-width:2}#ring .n{fill:var(--bg);stroke:var(--soft);stroke-width:2}#ring .n.ok{fill:var(--soft)}#ring .n.near{stroke:var(--ink)}#ring .n.near.ok{fill:var(--ink)}#ring .n.me{fill:var(--hot);stroke:var(--ink)}#ring .hit{fill:transparent}#ring a:hover .n{stroke:var(--hot)}#side h2{margin:2px 0 10px}#side small{color:var(--soft);font-size:15px}#side .conn{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.path{border-top:2px solid var(--ink);padding-top:28px}.path .lead{margin:8px 0 14px}
+#wl dl{margin:20px 0;columns:2 340px;column-gap:48px}#wl dl>div{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line)}#wl dt{font-weight:600}#wl dd{margin:2px 0 0}#wl dd span{color:var(--soft)}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+nav{background:#0c0d0e;color:#fff}
+nav .scroll{display:flex;gap:4px}
+nav a{padding:12px;min-height:44px;text-decoration:none;font-size:15px;color:#c9cbce;white-space:nowrap}
+nav a[aria-current]{color:#fff;box-shadow:inset 0 -4px var(--hot)}
+.scroll,pre{overflow-x:auto}.scroll a{flex:none}
+#start>.wrap{padding-block:clamp(24px,3.5vw,48px)}
+#start h1{max-width:20ch}.lead{max-width:66ch;margin:0 0 24px}
+svg{display:block;margin-bottom:10px;width:100%;height:clamp(240px,34vw,400px)}svg text{font:14px Geist,system-ui,sans-serif;fill:var(--ink)}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-block:16px;border-top:2px solid var(--ink)}
+.read b{display:block;font-size:clamp(34px,5vw,54px);font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.read div:first-child b{color:var(--hott)}
+.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 32px}
+.knobs label{display:grid;grid-template-columns:1fr auto;font-size:15px}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--hot)}
+.dark{background:#0c0d0e;color:#eceded}.dark .wrap{padding-block:clamp(28px,4vw,56px)}
+.dark p{max-width:66ch;color:#c9cbce}
+.plan a{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:16px;align-items:center;padding:11px 0;border-top:1px solid #3a3d41;text-decoration:none;min-height:48px}
+.plan i{display:block;height:20px;background:#5b5f65;position:relative}.plan i s{position:absolute;inset:0 auto 0 0;background:#ff6a26}
+.then{grid-column:1/-1;margin:0 0 12px;font-size:15.5px}.then a{display:inline-block;padding:6px 0}.plan .then a{display:inline;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--hot)}
+.plan small{font-size:14px;color:#c9cbce;text-align:right}
+.sync{margin-top:28px;border-top:1px solid #3a3d41;padding-top:20px}.sync h3{margin:0 0 8px;font-size:20px}.sync p{margin:6px 0}.sync details{background:none;padding:0;margin:4px 0 0}.sync textarea{display:block;width:100%;font:13.5px "Geist Mono",ui-monospace,monospace;background:#1e2023;color:#eceded;border:1px solid #a6a9ae;border-radius:0;padding:10px;margin:6px 0 12px;overflow-wrap:anywhere}.btns{display:flex;flex-wrap:wrap;gap:10px}.btns button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 16px;background:none;color:#fff;border:1px solid #a6a9ae;cursor:pointer}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 40px;margin:22px 0 44px}.map h3{font-size:20px;margin:0 0 8px}.map a{display:block;padding:9px 0;line-height:1.35;font-size:15.5px;text-decoration:none;border-top:1px solid var(--line)}.map a:hover{text-decoration:underline;text-decoration-color:var(--hot)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 40px}.how h3{margin:14px 0 6px;font-size:20px}.how p{margin:0}
+.mod{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:36px 60px}
+.mod header{grid-column:1/-1;border-bottom:2px solid var(--ink);padding-bottom:20px}.mod header h1{max-width:24ch}.mod header p{margin:0;max-width:66ch}
+.toc{position:sticky;top:16px;align-self:start;font-size:15px;max-height:95vh;overflow:auto}
+.toc a{display:block;padding:7px 0;text-decoration:none;line-height:1.3;border-bottom:1px solid var(--line)}.toc a.ok::after,.map a.ok::after{content:" ✓";color:var(--hott)}
+section.les{padding-bottom:44px}section.les+section.les{border-top:1px solid var(--line);padding-top:36px}
+.les p,.les ul,.les ol{max-width:70ch}.les li{margin:5px 0}
+.les ul,.les ol{padding-left:1.4em}
+.les table{border-collapse:collapse;width:100%;font-size:15.5px}.les th,.les td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.les th{font-weight:600;border-color:var(--ink)}
+code,pre{font-family:"Geist Mono",ui-monospace,monospace;font-size:13.5px}p code,li code{overflow-wrap:anywhere}
+.code{margin:18px 0;position:relative}.code pre{margin:0;padding:52px 18px 18px;background:#0c0d0e;color:#eceded;line-height:1.55}
+.code button{position:absolute;top:4px;right:6px;z-index:1;background:none;color:#fff;border:0;font:500 14px Geist,system-ui,sans-serif;min-height:44px;padding:0 14px;cursor:pointer;text-decoration:underline}
+.code::before{content:"Python";position:absolute;top:14px;left:18px;color:#a6a9ae;font-size:14px;z-index:1}
+.out{margin:-18px 0 18px;padding:14px 18px;background:var(--panel);line-height:1.5}
+details{background:var(--panel);margin:12px 0 18px;padding:0 18px;max-width:74ch}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:.8em 0}.katex{font-size:1.08em}
+.done{display:inline-flex;gap:10px;align-items:center;min-height:44px;margin-top:10px;font-weight:500;cursor:pointer}.done input{width:22px;height:22px;accent-color:var(--hot)}
+.next{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:2px solid var(--ink);padding-top:18px;font-weight:500}.next a{padding:10px 0}
+[hidden]{display:none!important}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}.mod{grid-template-columns:minmax(0,1fr);gap:24px}.toc{position:static;max-height:none}}
+@media(max-width:600px){.plan a{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.plan a>div{grid-column:1/-1;grid-row:2}.les table{font-size:14px}.knobs{gap:4px}}
+</style></head><body>
+<nav aria-label="Course"><div class="wrap scroll" id="nav"></div></nav>
+<main>
+<div id="start">
+<div class="wrap">
+<h1>Learn quantitative finance, one lesson at a time</h1>
+<p class="lead">Start with a puzzle. These paths show where a share might go in a year. Move your growth forecast and watch: the average payoff changes, but the fair price of the option does not. Module 1 explains why.</p>
+<svg id="chart" role="img" aria-label="Simulated share price paths over one year with the option strike marked"></svg>
+<div class="read"><div><b id="fair"></b>Fair price of the call option</div><div><b id="avg"></b>Average payoff if your forecast is right, in today's money</div></div>
+<div class="knobs">
+<label for="mu"><span>Your growth forecast</span><output id="omu"></output><input id="mu" type="range" min="-20" max="30" value="12"></label>
+<label for="vol"><span>Volatility</span><output id="ovol"></output><input id="vol" type="range" min="5" max="60" value="20"></label>
+<label for="k"><span>Strike</span><output id="ok"></output><input id="k" type="range" min="60" max="150" value="105"></label>
+</div>
+<p><small>Share price 100, interest rate 5%, one year. The paths follow your forecast.</small></p>
+</div>
+<div class="dark"><div class="wrap">
+<h2>Your 28-week plan</h2>
+<p>The pace is a suggestion. CQF teaches its six modules and electives in six months, with about five hours of lectures and ten hours of study a week. Orange shows how much of each part you have ticked off.</p>
+<p>If you are not following CQF, you can take Module 6 straight after Module 3. Read <a href="#m5-1">Principal component analysis</a> before the HJM lesson.</p>
+<div class="plan" id="plan"></div>
+<div class="sync"><h3>Your progress on other devices</h3><p id="sync" role="status"></p>
+<details><summary>Move progress with a code</summary><p>Use this for the offline file. Copy the code here, then paste it into the other copy. For each lesson, the most recent change wins.</p>
+<label for="code">Progress code</label><textarea id="code" rows="3" spellcheck="false" autocomplete="off"></textarea>
+<div class="btns"><button type="button" id="code-copy">Copy my code</button><button type="button" id="code-add">Add progress</button></div><p id="code-msg" role="status"></p></details></div>
+</div></div>
+<div class="wrap" style="padding-top:clamp(28px,4vw,56px)">
+<h2>Find a CQF topic</h2>
+<p class="lead" style="margin:10px 0 0">The module topics in the 2026 CQF brochure, each linked to the lesson that covers it.</p>
+<div class="map" id="map"></div>
+<h2>How to use the course</h2>
+<div class="how">
+<div><h3>Read it twice</h3><p>Every lesson starts in plain words with an everyday example, then gives the real explanation. Choose <b>Plain words</b>, <b>Full detail</b> or <b>Both</b> at the top of each part. Tap a dotted word to see what it means, and tap it again to close.</p></div>
+<div><h3>Follow the links</h3><p>Each lesson ends with what it builds on and where it leads. The <a href="#map">concept map</a> shows the whole network and finds the chain between any two ideas.</p></div>
+<div><h3>Test it on real events</h3><p><a href="#c">Twelve case studies</a>, from the 2008 crisis to Silicon Valley Bank, show several ideas acting on each other. Most sources are regulators or company filings.</p></div>
+<div><h3>Work with a pen</h3><p>Copy each derivation once, then redo it with the page closed. Try every exercise before opening its solution.</p></div>
+<div><h3>Run the code</h3><p>Install <code>numpy scipy pandas scikit-learn</code> (and <code>tensorflow</code> for one lesson), then paste any block into a notebook. Each one runs on its own. The output shown is what it printed when I ran it. Change one number and predict the result.</p></div>
+<div><h3>Go deeper by choice</h3><p>Each part ends with a checkpoint and a few resources. Pick one main text per module. Free ones are marked.</p></div>
+</div>
+<p class="lead" style="margin-top:28px">This is an independent course written by Claude. It covers the module topics listed in CQF’s 2026 brochure and is not CQF material. The brochure names topics, not lecture contents, so depth and emphasis are my choice. If you enrol, follow the <a href="https://www.cqf.com/about-cqf/program-structure/cqf-qualification">official syllabus</a>. Nothing here is investment advice.</p>
+</div></div>
+<article id="view" class="wrap mod" hidden></article>
+<div id="page" class="wrap" hidden></div>
+</main>
+<div id="pop" role="note" hidden></div>
+<!--LESSONS-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const MODS=[['p','Primers',1,3],['m1','1 Building blocks',4,6],['m2','2 Risk and return',7,9],['m3','3 Equities and currencies',10,13],['m4','4 Machine learning I',14,16],['m5','5 Machine learning II',17,19],['m6','6 Fixed income and credit',20,23],['e','Electives and project',24,28],['c','Case studies']];
+/* the case to read after each part */
+const READ={m2:['c-1'],m3:['c-2'],m4:['c-8'],m6:['c-4','c-11']};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const done=load('qf-done',{});
+const count=Object.fromEntries(MODS.map(([id])=>[id,($('src-'+id).textContent.match(/^## /gm)||[]).length]));
+
+/* a heading may end in {n}: a fixed id for a lesson added later, so saved ticks stay on the same lessons */
+const lessons=id=>{let n=0;return($('src-'+id).textContent.match(/^## .*$/gm)||[]).map(h=>{const m=h.match(/^## (.*?)(?: \{(\d+)\})?$/);return{t:m[1],id:id+'-'+(m[2]||++n)}})};
+/* topics as listed in the 2026 CQF brochure, each with the lesson that covers it */
+const MAP={p:[['Calculus',1],['Differential equations',2],['Linear algebra',4],['Probability and statistics',3],['Python syntax, good practice, debugging',8],['SciPy and NumPy',5],['Macroeconomics, money and capital markets',9],['Time value of money, financial assets',6]],
+m1:[['Random behavior of assets',1],['Taylor series','p-1'],['Partial differential equations',9],['Transition density functions',5],['Fokker-Planck and Kolmogorov',5],['Stochastic calculus and Itô’s lemma',3],['Stochastic differential equations',4],['Martingales',7],['The binomial model',6]],
+m2:[['Modern portfolio theory',1],['Capital asset pricing model',2],['Portfolio optimization',3],['Risk regulation and Basel III',9],['Value at risk and expected shortfall',4],['Collateral and margins',6],['Liquidity and asset liability management',10],['Stylized facts of returns',8],['ARCH and GARCH family',5]],
+m3:[['The Black-Scholes model',1],['Hedging and the Greeks',3],['Options strategies',9],['Early exercise and American options',5],['Finite-difference methods',5],['Monte Carlo simulations',6],['Exotic options',7],['Volatility arbitrage strategies',12],['Martingale theory for pricing, Girsanov',10],['Advanced volatility in complete markets',13],['Non-probabilistic volatility models',13],['FX options',11]],
+m4:[['What is mathematical modeling?',8],['Math toolbox for machine learning',2],['Principal component analysis','m5-1'],['Supervised learning techniques',1],['Linear, lasso, ridge and elastic net',3],['Logistic regression',4],['Softmax and naïve Bayes',9],['K-nearest neighbors, support vector machines',5],['Decision trees, bagging and boosting',6]],
+m5:[['Unsupervised learning, k-means',2],['Self-organizing maps, t-SNE, UMAP',8],['Autoencoders',8],['Artificial neural networks',3],['Neural network architectures',9],['Sequence models',4],['Natural language processing',5],['Reinforcement learning',6],['Case studies, AI-based trading',10],['Quantum computing',11],['Python: TensorFlow',9]],
+m6:[['Fixed-income products and market practice',10],['Yield, duration and convexity',1],['Stochastic interest rate models',3],['Probabilistic methods for rates',12],['Calibration and data analysis',11],['Heath, Jarrow and Morton; Libor market model',4],['Structural models',5],['Reduced form, hazard rate, CDS pricing',6],['Copula models',7],['XVA: CVA, DVA, FVA, MVA',8]]};
+const map=()=>{$('map').innerHTML=Object.entries(MAP).map(([id,ts])=>`<div><h3>${MODS.find(m=>m[0]===id)[1]}</h3>${ts.map(([t,l])=>{const k=isNaN(l)?l:id+'-'+l;return`<a href="#${k}" class="${done[k]?'ok':''}">${t}</a>`}).join('')}</div>`).join('')};
+//APP//
+/* lessons: lift code and maths out, let marked do the rest, then put them back */
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function render(md){
+  const kept=[],keep=(h,block)=>{kept.push(h);const t=`QQ${kept.length-1}QQ`;return block?`\n\n<div>${t}</div>\n\n`:t};
+  const tex=(s,d)=>window.katex?katex.renderToString(s.replace(/\u0001/g,'\\$'),{displayMode:d,throwOnError:false}):`<code>${esc(s)}</code>`;
+  md=md.replace(/\\\$/g,'\u0001'); /* \$ is a dollar sign, not maths */
+  md=md.replace(/```(\w+)\n([\s\S]*?)```/g,(_,l,c)=>keep(l==='viz'?vizHTML(c.trim()):l==='chain'?chainHTML(c):l==='output'?`<pre class="out" aria-label="Output">${esc(c.trimEnd())}</pre>`:`<div class="code"><button type="button">Copy</button><pre>${esc(c.trimEnd())}</pre></div>`,true))
+    .replace(/\$\$([\s\S]+?)\$\$/g,(_,s)=>keep(tex(s,true),true)).replace(/\$([^$\n]+?)\$/g,(_,s)=>keep(tex(s,false)));
+  const h=window.marked?marked.parse(md):`<pre style="white-space:pre-wrap">${esc(md)}</pre>`;
+  return h.replace(/QQ(\d+)QQ/g,(_,i)=>kept[i]).replace(/\u0001/g,'$').replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>');
+}
+function show(){
+  closePop();const hash=location.hash.slice(1),[id,n]=hash.split('-'),X=id==='map'||id==='words'?id:'',i=MODS.findIndex(m=>m[0]===id),v=$('view');
+  $('start').hidden=i>=0||!!X;v.hidden=i<0;$('page').hidden=!X;
+  $('nav').innerHTML=[['start','Start'],['map','Concept map'],['c','Case studies'],['words','Words'],...MODS.slice(0,-1)].map(m=>`<a href="#${m[0]}"${m[0]===(X||(i<0?'start':id))?' aria-current="page"':''}>${m[1]}</a>`).join('');
+  const cur=$('nav').querySelector('[aria-current]');$('nav').scrollLeft=cur.offsetLeft+cur.offsetWidth<$('nav').clientWidth?0:cur.offsetLeft-40;
+  if(X){const same=v.dataset.id===X,y=scrollY;v.dataset.id=X;X==='map'?mapPage(hash.slice(4)):wordsPage();scrollTo(0,same&&innerWidth>900?y:0);return}
+  if(i<0){plan();map();draw();v.dataset.id='';scrollTo(0,0);return}
+  if(v.dataset.id!==id){
+    v.dataset.id=id;
+    const [head,...les]=$('src-'+id).textContent.split(/^## /m),keys=lessons(id),t=keys.map(k=>k.t);
+    v.innerHTML=`<header>${render(head)}${id==='c'?'':levelBar()}</header><div class="toc">${keys.map(k=>`<a href="#${k.id}" class="${done[k.id]?'ok':''}">${k.t}</a>`).join('')}</div><div>${les.map((s,j)=>lessonHTML(id,s,keys[j])).join('')}</div>
+    ${readNext(id)}<div class="next">${i?`<a href="#${MODS[i-1][0]}">Back: ${MODS[i-1][1]}</a>`:'<a href="#start">Back to start</a>'}${MODS[i+1]?`<a href="#${MODS[i+1][0]}">Next: ${MODS[i+1][1]}</a>`:'<a href="#start">Back to your plan</a>'}</div>`;v.querySelectorAll('.les').forEach(markWords);vizInit(v);
+  }
+  const el=n&&$(id+'-'+n);el?el.scrollIntoView():scrollTo(0,0);
+}
+$('view').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;tick(k,e.target.checked);
+  $('view').querySelector(`.toc a[href="#${k}"]`).classList.toggle('ok',e.target.checked)});
+$('view').addEventListener('click',async e=>{const b=e.target.closest('.code button');if(!b)return;
+  try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(b.nextElementSibling);b.textContent='Selected, now copy'}
+  setTimeout(()=>b.textContent='Copy',1800)});
+const readNext=id=>READ[id]?`<p class="then">Then read the case: ${READ[id].map(c=>`<a href="#${c}">${TITLE[c]}</a>${done[c]?' ✓':''}`).join(' and ')}</p>`:'';
+function plan(){$('plan').innerHTML=MODS.filter(m=>m[2]).map(([id,t,a,b])=>{const d=Object.keys(done).filter(k=>k.startsWith(id+'-')).length;
+  return`<a href="#${id}"><span>${t}</span><div><i style="margin-left:${(a-1)/28*100}%;width:${(b-a+1)/28*100}%"><s style="width:${d/count[id]*100}%"></s></i></div><small>Weeks ${a}–${b}</small></a>${readNext(id)}`}).join('')}
+
+/* simulator: fixed random shocks, so sliders change only the model */
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const gauss=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd());
+const N=90,M=60,Z=Array.from({length:N},()=>{let w=0;return[0,...Array.from({length:M},()=>w+=gauss()/Math.sqrt(M))]});
+const cdf=x=>{const t=1/(1+.2316419*Math.abs(x)),p=Math.exp(-x*x/2)/2.5066283*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>0?1-p:p};
+const call=(mu,s,K)=>{const d=(Math.log(100/K)+mu+s*s/2)/s;return Math.exp(-.05)*(100*Math.exp(mu)*cdf(d)-K*cdf(d-s))};
+const set=load('qf-sim',null);if(set)for(const i of['mu','vol','k'])if(set[i])$(i).value=set[i];
+function draw(){
+  const mu=$('mu').value/100,s=$('vol').value/100,K=+$('k').value,svg=$('chart'),w=svg.clientWidth,h=svg.clientHeight;
+  $('omu').textContent=$('mu').value+'%';$('ovol').textContent=$('vol').value+'%';$('ok').textContent=K;
+  $('fair').textContent=call(.05,s,K).toFixed(2);$('avg').textContent=call(mu,s,K).toFixed(2);
+  if(!w)return;
+  const lo=30,hi=210,x=i=>i/M*(w-70),y=v=>h-26-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(h-34);
+  const paths=Z.map(z=>{const p=z.map((q,i)=>100*Math.exp((mu-s*s/2)*i/M+s*q)),win=p[M]>K;
+    return`<path d="M${p.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L')}" fill="none" stroke="var(${win?'--hot':'--soft'})" stroke-opacity="${win?.65:.3}"/>`}).join('');
+  svg.innerHTML=paths+`<path d="M0 ${y(K)}H${w}" stroke="var(--ink)" stroke-width="2"/><text x="${w}" y="${y(K)-8}" text-anchor="end">Strike ${K}</text>
+  <path d="M0 ${h-22}H${w-70}" stroke="var(--ink)"/>${[0,3,6,9,12].map(m=>`<path d="M${x(m*5)} ${h-22}v6" stroke="var(--ink)"/><text x="${x(m*5)}" y="${h-2}" text-anchor="${m?'middle':'start'}">${m?m+' mo':'Today'}</text>`).join('')}
+  <text x="0" y="16">Orange paths end above the strike and pay out</text>`;
+}
+for(const i of['mu','vol','k'])$(i).addEventListener('input',()=>{draw();save('qf-sim',{mu:$('mu').value,vol:$('vol').value,k:$('k').value})});
+addEventListener('resize',()=>{if(!$('page').hidden)ring()});const ro=new ResizeObserver(()=>requestAnimationFrame(draw));ro.observe($('chart'));
+addEventListener('hashchange',show);show();
+//SYNC//
+}</script>
+</body></html>
